@@ -1,5 +1,5 @@
 # Build stage -- the Go toolchain embeds the validated FIPS module in all binaries automatically.
-FROM registry.access.redhat.com/hi/go:1.26.10-fips AS base
+FROM registry.access.redhat.com/hi/go:1.26.10-fips@sha256:c45403cfaf9d5bd1f7e669e47ca1889842e0e11c18b731dc357aa09f63cbe920 AS base
 
 # Builder for spicedb
 FROM base AS spicedb-builder
@@ -27,7 +27,7 @@ WORKDIR /go/src/app/grpc-health-probe
 RUN GOBIN=/go/bin go install -a -tags netgo -ldflags=-w
 
 # Runtime stage -- set GODEBUG so the binary runs in FIPS mode.
-FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips
+FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips@sha256:727edca2d13cec285f3556a3aa6be36c2fc0ca7825cc2aa0ced3c6fc16fa027a
 
 WORKDIR /
 

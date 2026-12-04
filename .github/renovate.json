@@ -1,12 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["helpers:pinGitHubActionDigests"],
   "enabledManagers": [
     "github-actions",
     "tekton",
     "dockerfile"
   ],
+  "dockerfile": {
+    "pinDigests": true
+  },
   "includePaths": [
-    ".github/workflows/security-scanning.yml",
+    ".github/workflows/tag-release.yaml",
     ".tekton/**",
     "Dockerfile.fips"
   ],
